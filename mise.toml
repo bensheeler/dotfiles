@@ -1,0 +1,10 @@
+[dotfiles]
+"~/.config/mise/config.toml" = { source = "mise/config.toml" }
+"~/.config/ghostty/config.ghostty" = { source = "ghostty/config.ghostty" }
+"~/.config/nvim" = { source = "nvim" }
+"~/.config/opencode/opencode.jsonc" = { source = "opencode/opencode.jsonc" }
+"~/.config/opencode/cli.json" = { source = "opencode/cli.json" }
+"~/.tmux.conf" = { source = "tmux/.tmux.conf" }
+"~/.config/starship.toml" = { source = "starship/starship.toml" }
+"~/.config/git/ignore" = { source = "git/ignore" }
+"~/.config/dotfiles/interactive.sh" = { source = "shell/interactive.sh" }
