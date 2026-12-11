@@ -1,0 +1,26 @@
+clipboard-read = allow
+
+shell-integration-features = ssh-env,ssh-terminfo
+
+quick-terminal-position = top
+quick-terminal-size = 33%
+
+theme = Catppuccin Latte
+font-family = FiraCode Nerd Font Mono
+font-size = 14
+font-thicken = true
+font-thicken-strength = 100
+
+selection-clear-on-copy = true
+cursor-click-to-move = true
+copy-on-select = clipboard
+
+window-padding-x = 10
+window-padding-y = 10
+
+unfocused-split-opacity = .5
+split-divider-color = #319e81
+
+keybind = global:ctrl+`=toggle_quick_terminal
+keybind = ctrl+k=scroll_page_up
+keybind = ctrl+j=scroll_page_down
