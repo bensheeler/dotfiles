@@ -1,0 +1,14 @@
+[tools]
+# Stay on the .NET 10 LTS line while picking up patches.
+dotnet = "10.0"
+fd = "latest"
+fzf = "latest"
+gh = "latest"
+go = "latest"
+jq = "latest"
+neovim = "latest"
+opencode = "latest"
+python = "latest"
+ripgrep = "latest"
+starship = "latest"
+zoxide = "latest"
