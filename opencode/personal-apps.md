@@ -21,7 +21,7 @@
 ## Deployment policy
 
 - Build and verify on Blackwing. Publishing an image does not authorize a production deployment. Deploy or change production only with Ben's explicit approval.
-- **Planned for Planner:** After each green push to `main`, GitHub Actions publishes a private image to GHCR. Ben approves an exact image digest through Planner's **Deploy** workflow, and Mainframe pulls and verifies the release. This workflow is not yet verified; use the existing deployment procedure only when Ben explicitly asks.
+- **Planner:** After a green push to `main`, GitHub Actions publishes a private image to GHCR. With Ben's explicit approval, use **Deploy Planner** to request a published commit SHA. The workflow pins the image digest, and Mainframe's poller applies and verifies that exact image. Follow the [deployment runbook](https://github.com/bensheeler/mainframe-infra/blob/main/deploy/README.md) (`~/code/mainframe-infra/deploy/README.md` on Blackwing) for release checks, migration compatibility, and recovery.
 
 ## Running apps and references
 
