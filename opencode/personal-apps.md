@@ -3,7 +3,7 @@
 ## Where work happens
 
 - **Blackwing** (`blackwing.local`, Bazzite DX) is for source checkouts, builds, local tests, and disposable dev services. The Mac is a client: Ghostty and VS Code Remote SSH can use the same Blackwing checkout, and tmux keeps terminal work running there.
-- **Mainframe** (`mainframe.local`, Debian 13) is the always-on production host for deployed apps and storage. Services there must run independently of Blackwing. Deploy or change production only when Ben explicitly asks. The goal is eventually to deploy through a repeatable workflow without issuing commands directly on Mainframe; that workflow is still to be defined.
+- **Mainframe** (`mainframe.local`, Debian 13) is the always-on production host for deployed apps and storage. Services there must run independently of Blackwing.
 
 ## Start or update an app
 
@@ -17,6 +17,11 @@
 - Use `/opt/stacks/` for Compose deployment files and `/opt/appdata/` for persistent app data as the intended layout. Reserve `/srv/storage/` for bulk data and backups. Identify what needs backup and how it would be restored. Verify the actual mounts and backup coverage before relying on them.
 - Prefer SQLite for a simple standalone app when it fits. For apps that need PostgreSQL, follow the shared Mainframe PostgreSQL runbook (`~/code/mainframe-infra/postgres/README.md` on Blackwing): a dedicated database and login per app, attached to a private Docker network with no published database port. Keep local test databases separate.
 - For a new LAN web app, default to `https://<app>.local`: publish the name through Avahi on Mainframe and serve HTTPS through Caddy. Keep the backend private (Planner listens on loopback), preserve app authentication, and keep access LAN-only by default. Reuse the existing Caddy CA. When the app is deployed, verify name resolution, client certificate trust, and the app or expected sign-in response separately.
+
+## Deployment policy
+
+- Build and verify on Blackwing. Publishing an image does not authorize a production deployment. Deploy or change production only with Ben's explicit approval.
+- **Planned for Planner:** After each green push to `main`, GitHub Actions publishes a private image to GHCR. Ben approves an exact image digest through Planner's **Deploy** workflow, and Mainframe pulls and verifies the release. This workflow is not yet verified; use the existing deployment procedure only when Ben explicitly asks.
 
 ## Running apps and references
 
