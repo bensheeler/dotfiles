@@ -4,6 +4,7 @@
 "~/.config/nvim" = { source = "nvim" }
 "~/.config/opencode/opencode.jsonc" = { source = "opencode/opencode.jsonc" }
 "~/.config/opencode/cli.json" = { source = "opencode/cli.json" }
+"~/.config/opencode/AGENTS.md" = { source = "opencode/AGENTS.md" }
 "~/.tmux.conf" = { source = "tmux/.tmux.conf" }
 "~/.config/starship.toml" = { source = "starship/starship.toml" }
 "~/.config/git/ignore" = { source = "git/ignore" }
