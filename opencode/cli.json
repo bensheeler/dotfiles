@@ -15,5 +15,8 @@
     "notifications": true,
     "sound": true
   },
-  "animations": true
+  "animations": true,
+  "plugins": [
+    "/var/home/ben/.local/share/mise/installs/node/24.24.0/lib/node_modules/opencode-codex-usage/opencode2-tui-plugin"
+  ]
 }
