@@ -12,6 +12,13 @@ else
   return
 fi
 
+# Keep ssh-add on the same agent as Blackwing's OpenSSH clients, even in
+# tmux panes that inherited an old shell's agent environment.
+if [ "$(hostname -s)" = blackwing ] && [ -S "/run/user/$UID/ssh-agent.socket" ]; then
+  export SSH_AUTH_SOCK="/run/user/$UID/ssh-agent.socket"
+  unset SSH_AGENT_PID
+fi
+
 if command -v zoxide >/dev/null 2>&1; then
   eval "$(zoxide init "$_dotfiles_shell" --cmd cd)"
 fi
