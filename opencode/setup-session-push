@@ -1,0 +1,10 @@
+#!/usr/bin/env bash
+# Run once to configure Session Push. Repeat with --update to pull and rebuild.
+set -euo pipefail
+cd "$HOME/code/opencode-session-push"
+case "$*" in
+  '') ;;
+  --update) git pull --ff-only ;;
+  *) echo "Usage: $0 [--update]" >&2; exit 2 ;;
+esac
+exec mise x "node@$(<.node-version)" -- bash scripts/setup.sh
